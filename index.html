@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>MonoBuilds Library — Start Selling Digital Products</title>
+<meta name="description" content="Mohan's MonoBuilds library: the habit tracker, Solo Leveling system and the exact theme-page funnel behind 211 orders on SuperProfile.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --yellow:#ffd500;
+    --yellow-deep:#f5c400;
+    --ink:#141310;
+    --muted:#5c594f;
+    --paper:#ffffff;
+    --wash:#f6f5f0;
+    --line:#e7e4da;
+    --violet:#6c4cf1;
+    --teal:#0e8a7b;
+    --orange:#f06423;
+    --radius:20px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;
+    padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  }
+  img,svg{display:block;max-width:100%}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+  section{padding:64px 0}
+  h1,h2,h3{line-height:1.05;letter-spacing:-.02em;margin:0}
+  h2{font-size:clamp(30px,6vw,48px);font-weight:900}
+  h2 .hl{background:linear-gradient(transparent 62%,var(--yellow) 62%)}
+  .lead{color:var(--muted);font-size:18px;max-width:640px;margin:14px 0 0}
+  .kicker{
+    display:inline-flex;align-items:center;gap:8px;font-family:"IBM Plex Mono",monospace;
+    font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+    border:1.5px solid var(--ink);border-radius:999px;padding:7px 14px;background:#fff;margin-bottom:18px;
+  }
+  .kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--yellow);border:1.5px solid var(--ink)}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    min-height:56px;padding:14px 28px;border-radius:16px;border:2px solid var(--ink);
+    background:var(--yellow);color:var(--ink);font-weight:900;font-size:18px;
+    text-decoration:none;box-shadow:0 5px 0 var(--ink);
+    transition:transform .12s ease,box-shadow .12s ease,background .12s ease;
+  }
+  .btn:hover{background:var(--yellow-deep)}
+  .btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+  .btn .arr{font-size:20px;line-height:1}
+  .btn-ghost{background:#fff;box-shadow:0 5px 0 var(--line)}
+  .btn-ghost:hover{background:var(--wash)}
+  .btn-small{min-height:44px;padding:9px 18px;font-size:15px;border-radius:12px;box-shadow:0 3px 0 var(--ink)}
+  .micro{font-size:13.5px;color:var(--muted);margin-top:12px}
+  .micro b{color:var(--ink)}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);
+    backdrop-filter:blur(10px);border-bottom:1.5px solid var(--line);
+  }
+  .topbar-in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:900;letter-spacing:-.01em}
+  .brand-mark{
+    width:38px;height:38px;border-radius:11px;background:var(--ink);color:var(--yellow);
+    display:grid;place-items:center;font-size:19px;font-weight:900;flex:none;
+  }
+  .brand small{display:block;font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:11px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+  .topbar .handle{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted);text-decoration:none;padding:10px 4px}
+  @media(max-width:560px){.topbar .handle{display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding:52px 0 56px;position:relative;overflow:hidden;
+    background-image:radial-gradient(#e3dfd2 1.6px,transparent 1.6px);
+    background-size:24px 24px;
+  }
+  .hero-grid{display:grid;gap:38px}
+  @media(min-width:920px){.hero-grid{grid-template-columns:1.05fr .95fr;align-items:center}}
+  .hero h1{font-size:clamp(38px,8.4vw,68px);font-weight:900}
+  .hero h1 .hl{background:linear-gradient(transparent 60%,var(--yellow) 60%)}
+  .hero .sub{font-size:19px;color:var(--muted);margin:20px 0 0;max-width:560px}
+  .hero .sub b{color:var(--ink)}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+  .hero-ctas .btn{flex:1 1 240px}
+  @media(min-width:920px){.hero-ctas .btn{flex:0 1 auto}}
+  .proof-mini{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:24px;font-size:14.5px;color:var(--muted)}
+  .proof-mini span{display:inline-flex;align-items:center;gap:7px}
+  .tick{width:19px;height:19px;border-radius:50%;background:var(--ink);color:var(--yellow);display:grid;place-items:center;font-size:11px;font-weight:900;flex:none}
+
+  /* video placeholder */
+  .video-card{position:relative}
+  .video-frame{
+    position:relative;aspect-ratio:16/10;border:2.5px solid var(--ink);border-radius:24px;
+    background:var(--ink);overflow:hidden;box-shadow:10px 10px 0 var(--yellow);
+    display:grid;place-items:center;text-align:center;color:#fff;padding:28px;
+  }
+  .video-frame::before{
+    content:"";position:absolute;inset:0;opacity:.16;
+    background-image:radial-gradient(#fff 1.4px,transparent 1.4px);background-size:22px 22px;
+  }
+  .video-inner{position:relative;z-index:1}
+  .play{
+    width:78px;height:78px;margin:0 auto 18px;border-radius:50%;border:2.5px solid var(--ink);
+    background:var(--yellow);display:grid;place-items:center;cursor:pointer;
+    box-shadow:0 5px 0 rgba(0,0,0,.55);transition:transform .15s ease;
+  }
+  .play:hover{transform:scale(1.06)}
+  .play svg{margin-left:5px}
+  .video-title{font-weight:800;font-size:20px;line-height:1.25;max-width:380px;margin:0 auto}
+  .video-note{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#cfcaba;margin-top:12px}
+  .video-msg{display:none;margin:16px auto 0;max-width:400px;background:#26241d;border:1.5px solid #45412f;border-radius:14px;padding:14px 16px;font-size:14.5px;color:#f0ecdd}
+  .video-msg.show{display:block}
+  .video-frame.expanded{aspect-ratio:auto;min-height:0}
+  .sticker{
+    position:absolute;z-index:2;right:-6px;top:-18px;width:104px;height:104px;border-radius:50%;
+    background:var(--yellow);border:2.5px solid var(--ink);transform:rotate(10deg);
+    display:grid;place-items:center;text-align:center;padding:12px;
+    font-weight:900;font-size:14px;line-height:1.15;
+  }
+  .sticker small{display:block;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:10px;letter-spacing:.1em;text-transform:uppercase;margin-top:3px}
+  @media(max-width:480px){.sticker{width:90px;height:90px;font-size:12.5px;top:-14px}}
+
+  /* ---------- marquee ---------- */
+  .marquee{background:var(--ink);color:var(--yellow);overflow:hidden;padding:13px 0;border-block:2px solid var(--ink)}
+  .marquee-track{display:flex;gap:0;width:max-content;animation:scroll 26s linear infinite}
+  .marquee span{font-weight:900;letter-spacing:.04em;text-transform:uppercase;font-size:15px;padding:0 18px;white-space:nowrap}
+  .marquee i{font-style:normal;color:#fff}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+  @media(prefers-reduced-motion:reduce){.marquee-track{animation:none}html{scroll-behavior:auto}}
+
+  /* ---------- trust row ---------- */
+  .trust{padding:40px 0 8px}
+  .trust-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  @media(min-width:820px){.trust-grid{grid-template-columns:repeat(4,1fr)}}
+  .stat{border:1.5px solid var(--line);border-radius:var(--radius);padding:20px 18px;background:#fff}
+  .stat .num{font-size:clamp(28px,5vw,38px);font-weight:900;letter-spacing:-.02em;line-height:1}
+  .stat .num em{font-style:normal;color:var(--yellow-deep)}
+  .stat .lbl{color:var(--muted);font-size:14px;margin-top:7px;line-height:1.4}
+  .trust-note{font-size:13px;color:var(--muted);margin-top:14px}
+
+  /* ---------- price contrast ---------- */
+  .contrast{background:var(--wash)}
+  .vs{display:grid;gap:18px;margin-top:36px}
+  @media(min-width:820px){.vs{grid-template-columns:1fr 1fr}}
+  .vs-card{border-radius:24px;padding:30px 26px;border:2px solid var(--ink)}
+  .vs-old{background:#fff;color:var(--muted)}
+  .vs-new{background:var(--ink);color:#fff;box-shadow:8px 8px 0 var(--yellow)}
+  .vs-card h3{font-size:22px;font-weight:900;margin-bottom:18px}
+  .vs-old h3{color:var(--ink)}
+  .vs-card ul{list-style:none;margin:0;padding:0;display:grid;gap:13px;font-size:16px}
+  .vs-card li{display:flex;gap:11px;align-items:flex-start}
+  .vs-card li .ic{flex:none;width:23px;height:23px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900;margin-top:1px}
+  .vs-old .ic{background:#f3e9e4;color:#c2410c}
+  .vs-new .ic{background:var(--yellow);color:var(--ink)}
+  .vs-old li s{text-decoration-color:#e0653a;text-decoration-thickness:2px}
+  .vs-price{display:flex;align-items:baseline;gap:14px;margin-top:24px;padding-top:22px;border-top:1.5px dashed #45412f;flex-wrap:wrap}
+  .vs-price .big{font-size:44px;font-weight:900;color:var(--yellow);line-height:1}
+  .vs-price .was{font-size:20px;color:#a39d8a;text-decoration:line-through;text-decoration-thickness:2px}
+  .vs-price .per{font-size:14px;color:#cfcaba}
+  .vs-cta{margin-top:22px}
+  .vs-cta .btn{width:100%}
+
+  /* ---------- problem cards ---------- */
+  .problems{display:grid;gap:16px;margin-top:36px}
+  @media(min-width:700px){.problems{grid-template-columns:1fr 1fr}}
+  @media(min-width:1020px){.problems{grid-template-columns:repeat(4,1fr)}}
+  .problem{border:1.5px solid var(--line);border-radius:var(--radius);padding:26px 22px;background:#fff;position:relative}
+  .problem .no{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;color:var(--muted)}
+  .problem .picon{width:52px;height:52px;border-radius:15px;background:var(--wash);border:1.5px solid var(--line);display:grid;place-items:center;margin:16px 0}
+  .problem h3{font-size:20px;font-weight:800;margin-bottom:9px}
+  .problem p{margin:0;color:var(--muted);font-size:15.5px}
+  .problem .fix{margin-top:16px;padding-top:14px;border-top:1.5px dashed var(--line);font-size:14.5px;font-weight:700}
+  .problem .fix span{color:var(--yellow-deep)}
+
+  /* ---------- journey ---------- */
+  .journey{background:var(--ink);color:#fff}
+  .journey .lead{color:#b9b3a0}
+  .journey .kicker{background:transparent;color:#fff;border-color:#45412f}
+  .steps{display:grid;gap:0;margin-top:42px}
+  @media(min-width:860px){.steps{grid-template-columns:repeat(3,1fr);gap:18px}}
+  .step{position:relative;padding:0 0 30px 64px}
+  .step::before{content:"";position:absolute;left:23px;top:52px;bottom:2px;width:2px;background:repeating-linear-gradient(#45412f 0 6px,transparent 6px 12px)}
+  .step:last-child::before{display:none}
+  @media(min-width:860px){
+    .step{padding:26px 22px;border:1.5px solid #33301f;border-radius:var(--radius);background:#1c1a14}
+    .step::before{display:none}
+  }
+  .step .n{
+    position:absolute;left:0;top:0;width:48px;height:48px;border-radius:50%;
+    background:var(--yellow);color:var(--ink);border:2.5px solid var(--yellow);
+    display:grid;place-items:center;font-weight:900;font-size:19px;
+  }
+  @media(min-width:860px){.step .n{position:static;margin-bottom:16px}}
+  .step h3{font-size:20px;font-weight:800;margin-bottom:8px}
+  .step p{margin:0;color:#b9b3a0;font-size:15.5px}
+  .step .tag{display:inline-block;margin-top:14px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--yellow);border:1.5px solid #45412f;border-radius:999px;padding:5px 11px}
+
+  /* ---------- products ---------- */
+  .pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+  .pill{
+    min-height:44px;padding:10px 20px;border-radius:999px;border:2px solid var(--ink);
+    background:#fff;font:inherit;font-weight:800;font-size:15px;cursor:pointer;
+    transition:background .12s ease,color .12s ease;
+  }
+  .pill:hover{background:var(--wash)}
+  .pill[aria-pressed="true"]{background:var(--ink);color:var(--yellow)}
+  .grid{display:grid;gap:18px;margin-top:26px}
+  @media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
+  @media(min-width:1020px){.grid{grid-template-columns:repeat(4,1fr)}}
+  .card{border:2px solid var(--ink);border-radius:24px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+  .card[hidden]{display:none}
+  .cover{aspect-ratio:4/3.1;padding:22px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+  .cover .cat{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+  .cover .ct{font-size:29px;font-weight:900;line-height:1.02;letter-spacing:-.02em}
+  .cover .dots{display:flex;gap:6px}
+  .cover .dots i{width:26px;height:8px;border-radius:99px;background:currentColor;opacity:.28}
+  .cover .dots i:first-child{opacity:1}
+  .cover-yellow{background:var(--yellow);color:var(--ink)}
+  .cover-violet{background:var(--violet);color:#fff}
+  .cover-teal{background:var(--teal);color:#fff}
+  .cover-ink{background:var(--ink);color:#fff}
+  .cover-ink .ct em{font-style:normal;color:var(--yellow)}
+  .card-body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .card-body h3{font-size:19px;font-weight:800}
+  .card-body p{margin:0;color:var(--muted);font-size:15px;flex:1}
+  .card-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px}
+  .price{font-size:24px;font-weight:900}
+  .price small{display:block;font-size:12px;font-weight:600;color:var(--muted)}
+  .card-link{
+    display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:12px;
+    border:2px solid var(--ink);background:var(--yellow);font-weight:900;font-size:15px;
+    text-decoration:none;box-shadow:0 3px 0 var(--ink);transition:transform .12s ease,box-shadow .12s ease;
+  }
+  .card-link:active{transform:translateY(3px);box-shadow:0 0 0 var(--ink)}
+  .badge-flag{position:absolute;top:16px;right:16px;background:var(--ink);color:var(--yellow);font-size:11.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:6px 12px}
+
+  /* ---------- offer stack ---------- */
+  .stack{background:var(--wash)}
+  .stack-box{margin-top:36px;border:2.5px solid var(--ink);border-radius:26px;background:#fff;overflow:hidden;box-shadow:10px 10px 0 var(--yellow)}
+  .stack-head{background:var(--ink);color:#fff;padding:24px 26px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between}
+  .stack-head h3{font-size:23px;font-weight:900}
+  .stack-head .mono{color:var(--yellow);font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+  .stack-row{display:flex;gap:16px;padding:20px 26px;border-top:1.5px solid var(--line);align-items:flex-start}
+  .stack-row:first-of-type{border-top:none}
+  .stack-check{flex:none;width:30px;height:30px;border-radius:9px;background:var(--yellow);border:2px solid var(--ink);display:grid;place-items:center;font-weight:900;font-size:15px;margin-top:2px}
+  .stack-row h4{margin:0 0 4px;font-size:17.5px;font-weight:800}
+  .stack-row p{margin:0;color:var(--muted);font-size:15px}
+  .stack-row .kind{margin-left:auto;flex:none;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1.5px solid var(--line);border-radius:999px;padding:5px 10px}
+  @media(max-width:560px){.stack-row .kind{display:none}.stack-row{padding:18px 20px}}
+  .stack-foot{padding:24px 26px;background:var(--wash);border-top:2px dashed var(--line);display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+  .stack-foot .total{font-size:15px;color:var(--muted)}
+  .stack-foot .total b{display:block;font-size:32px;color:var(--ink);font-weight:900;line-height:1.1}
+  .stack-foot .total s{color:#a39d8a}
+  .stack-foot .btn{flex:1 1 240px}
+  @media(min-width:760px){.stack-foot .btn{flex:0 1 auto}}
+
+  /* ---------- proof / testimonials ---------- */
+  .proof-band{display:grid;gap:16px;margin-top:36px}
+  @media(min-width:860px){.proof-band{grid-template-columns:1.1fr .9fr}}
+  .proof-big{background:var(--yellow);border:2.5px solid var(--ink);border-radius:26px;padding:32px 28px;box-shadow:8px 8px 0 var(--ink)}
+  .proof-big .huge{font-size:clamp(52px,10vw,84px);font-weight:900;line-height:.95;letter-spacing:-.03em}
+  .proof-big p{margin:14px 0 0;font-size:17px;font-weight:600;max-width:420px}
+  .proof-list{display:grid;gap:16px}
+  .proof-item{border:1.5px solid var(--line);border-radius:var(--radius);padding:22px;background:#fff;display:flex;gap:18px;align-items:center}
+  .proof-item .pn{font-size:34px;font-weight:900;line-height:1;flex:none;min-width:118px}
+  .proof-item p{margin:0;color:var(--muted);font-size:15px}
+  @media(max-width:480px){.proof-item .pn{min-width:96px;font-size:28px}}
+  .slots{display:grid;gap:16px;margin-top:18px}
+  @media(min-width:820px){.slots{grid-template-columns:repeat(3,1fr)}}
+  .slot{border:2px dashed #cfc9b4;border-radius:var(--radius);padding:26px 22px;background:#fffdf4}
+  .slot .stars{color:#d8d2ba;font-size:19px;letter-spacing:3px}
+  .slot blockquote{margin:14px 0 0;font-size:16.5px;font-weight:700;line-height:1.45}
+  .slot .who{margin-top:16px;display:flex;align-items:center;gap:11px;color:var(--muted);font-size:14px}
+  .slot .avatar{width:38px;height:38px;border-radius:50%;border:2px dashed #cfc9b4;display:grid;place-items:center;font-weight:900;color:#b3ab8c;flex:none}
+  .slots-note{font-size:13.5px;color:var(--muted);margin-top:16px}
+
+  /* ---------- FAQ ---------- */
+  .faq{background:var(--wash)}
+  .faq-list{margin-top:34px;display:grid;gap:12px;max-width:820px}
+  .faq-item{border:2px solid var(--ink);border-radius:18px;background:#fff;overflow:hidden}
+  .faq-q{
+    width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:19px 22px;background:none;border:none;font:inherit;text-align:left;
+    font-weight:800;font-size:17px;cursor:pointer;min-height:60px;color:var(--ink);
+  }
+  .faq-q .plus{flex:none;width:32px;height:32px;border-radius:50%;background:var(--yellow);border:2px solid var(--ink);display:grid;place-items:center;font-size:19px;font-weight:900;transition:transform .2s ease}
+  .faq-item.open .plus{transform:rotate(45deg)}
+  .faq-a{display:none;padding:0 22px 21px;color:var(--muted);font-size:16px}
+  .faq-item.open .faq-a{display:block}
+  .faq-a p{margin:0}
+  .faq-a a{font-weight:800;color:var(--ink)}
+
+  /* ---------- final CTA ---------- */
+  .final{background:var(--ink);color:#fff;text-align:center;padding:78px 0}
+  .final h2{font-size:clamp(34px,7vw,58px);max-width:760px;margin:0 auto}
+  .final h2 .hl{background:linear-gradient(transparent 62%,#8a7500 62%);color:var(--yellow)}
+  .final p{color:#b9b3a0;max-width:560px;margin:18px auto 0;font-size:18px}
+  .final .btn{margin-top:32px;min-width:min(420px,100%)}
+  .final .micro{color:#8f8975}
+  .final .micro b{color:#fff}
+
+  footer{padding:34px 0 10px;border-top:1.5px solid var(--line)}
+  .foot-in{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center;color:var(--muted);font-size:14px}
+  .foot-in a{font-weight:700;color:var(--ink);text-decoration:none;padding:8px 0;display:inline-block}
+
+  /* ---------- sticky buy bar ---------- */
+  .buybar{
+    position:fixed;left:0;right:0;bottom:0;z-index:50;
+    background:rgba(255,255,255,.96);backdrop-filter:blur(10px);
+    border-top:2px solid var(--ink);
+    padding:12px 0 calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  }
+  .buybar-in{display:flex;align-items:center;gap:16px}
+  .buybar .bp{line-height:1.15}
+  .buybar .bp .from{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .buybar .bp .amt{font-size:27px;font-weight:900}
+  .buybar .bp .amt s{font-size:16px;color:#a39d8a;font-weight:700;margin-left:6px}
+  .buybar .bnote{flex:1;font-size:13.5px;color:var(--muted);line-height:1.35}
+  @media(max-width:640px){.buybar .bnote{display:none}}
+  .buybar .btn{flex:1;min-height:54px;font-size:17px;padding:12px 20px}
+  @media(min-width:760px){.buybar .btn{flex:0 1 340px;margin-left:auto}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top" aria-label="MonoBuilds Library home">
+      <span class="brand-mark">M</span>
+      <span>MonoBuilds<small>The Library</small></span>
+    </a>
+    <a class="handle" href="https://superprofile.bio/habitforge" target="_blank" rel="noopener">@monobuilds</a>
+    <a class="btn btn-small" href="https://superprofile.bio/habitforge" target="_blank" rel="noopener">Get access <span class="arr">→</span></a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="kicker">For students &amp; first-time creators in India</span>
+        <h1>Stop scrolling for income ideas. <span class="hl">Start selling</span> one simple digital product.</h1>
+        <p class="sub">I'm Mohan — 19, in college, and building digital products between classes. My habit tracker has done <b>211 orders</b> so far. This library is the whole system behind it: the products, the theme-page funnel, and the pricing lessons I learned the expensive way.</p>
+        <div class="hero-ctas">
+          <a class="btn" href="https://superprofile.bio/habitforge" target="_blank" rel="noopener">Get the MonoBuilds Library <span class="arr">→</span></a>
+          <a class="btn btn-ghost" href="#inside">See what's inside</a>
+        </div>
+        <div class="proof-mini">
+          <span><span class="tick">✓</span> Starts at just ₹199</span>
+          <span><span class="tick">✓</span> One-time payment</span>
+          <span><span class="tick">✓</span> Built for an Indian audience</span>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="sticker">211 orders<small>so far</small></div>
+        <div class="video-frame">
+          <div class="video-inner">
+            <button class="play" id="playBtn" type="button" aria-label="Play intro video">
+              <svg width="26" height="30" viewBox="0 0 26 30" aria-hidden="true"><path d="M2 2.5v25l22-12.5z" fill="#141310"/></svg>
+            </button>
+            <p class="video-title">Watch: how a college student sold his first digital product</p>
+            <p class="video-note">Intro video · coming to this spot</p>
+            <p class="video-msg" id="videoMsg">The intro video is being recorded. Until then, everything below is the real breakdown — numbers, products and the funnel, no fluff.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack">
+      <span>Habit Tracker ₹199 <i>•</i></span><span>Solo Leveling ₹499 <i>•</i></span><span>211 orders <i>•</i></span><span>₹38,252 earned on SuperProfile <i>•</i></span><span>Comment → DM → Sale <i>•</i></span><span>No ads needed <i>•</i></span>
+    </div>
+  </div>
+
+  <!-- TRUST ROW -->
+  <div class="trust">
+    <div class="wrap">
+      <div class="trust-grid">
+        <div class="stat"><div class="num">211</div><div class="lbl">orders placed through my SuperProfile store</div></div>
+        <div class="stat"><div class="num">₹38,252</div><div class="lbl">earned on SuperProfile from digital products</div></div>
+        <div class="stat"><div class="num">208</div><div class="lbl">buyers who paid for a product I built</div></div>
+        <div class="stat"><div class="num">17<em> /day</em></div><div class="lbl">orders on my biggest single day so far</div></div>
+      </div>
+      <p class="trust-note">Real numbers from my SuperProfile 2026 Wrap, counted up to 24 Dec 2026. Not rented Lambos, not screenshots from someone else's dashboard.</p>
+    </div>
+  </div>
+
+  <!-- PRICE CONTRAST -->
+  <section class="contrast" id="contrast">
+    <div class="wrap">
+      <span class="kicker">The honest maths</span>
+      <h2>Two ways to learn this. <span class="hl">One costs you months.</span></h2>
+      <p class="lead">I tried the expensive way first — guessing, copying, posting into the void. Here's the contrast nobody shows you.</p>
+
+      <div class="vs">
+        <div class="vs-card vs-old">
+          <h3>The expensive way</h3>
+          <ul>
+            <li><span class="ic">✕</span><span><s>Months of random reels</s> with no product to sell at the end</span></li>
+            <li><span class="ic">✕</span><span><s>Paid ads</s> burning money before you know what converts</span></li>
+            <li><span class="ic">✕</span><span><s>Copying viral pages</s> and praying the algorithm notices you</span></li>
+            <li><span class="ic">✕</span><span><s>Guessing your price</s> — I lost sales at ₹299 before learning ₹199 works</span></li>
+            <li><span class="ic">✕</span><span><s>"Link in bio"</s> captions that get views but zero comments, zero sales</span></li>
+          </ul>
+        </div>
+        <div class="vs-card vs-new">
+          <h3>The MonoBuilds way</h3>
+          <ul>
+            <li><span class="ic">✓</span><span>One simple product solving one painful, everyday problem</span></li>
+            <li><span class="ic">✓</span><span>Theme pages posting winning creatives on repeat — organic, no ad spend</span></li>
+            <li><span class="ic">✓</span><span>Comment keyword → auto-DM → checkout. The funnel that actually sells</span></li>
+            <li><span class="ic">✓</span><span>Pricing tested on real Indian buyers, not copied from a US guru</span></li>
+            <li><span class="ic">✓</span><span>Start today with the tracker that already proved itself 211 times</span></li>
+          </ul>
+          <div class="vs-price">
+            <span class="big">₹199</span>
+            <span class="was">₹505</span>
+            <span class="per">to start · one-time ·<br>Solo Leveling edition ₹499</span>
+          </div>
+          <div class="vs-cta">
+            <a class="btn" href="https://superprofile.bio/habitforge" target="_blank" rel="noopener">Start for ₹199 <span class="arr">→</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM CARDS -->
+  <section id="problems">
+    <div class="wrap">
+      <span class="kicker">Sound familiar?</span>
+      <h2>Why most beginners <span class="hl">never make sale #1</span></h2>
+      <p class="lead">It's rarely talent. It's these four leaks — I had all of them.</p>
+
+      <div class="problems">
+        <article class="problem">
+          <div class="no">PROBLEM 01</div>
+          <div class="picon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#141310" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div>
+          <h3>"I don't know what to sell"</h3>
+          <p>You watch 50 "digital product ideas" videos and build none of them. Ideas feel free; choosing one feels risky.</p>
+          <p class="fix"><span>Fix →</span> Pick a boring, daily problem. Habits. Money. Height. Boring sells.</p>
+        </article>
+        <article class="problem">
+          <div class="no">PROBLEM 02</div>
+          <div class="picon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#141310" stroke-width="2" stroke-linecap="round"><path d="M3 20h18M6 16v-5M11 16V8M16 16v-8M21 16V5"/></svg></div>
+          <h3>Views, but no sales</h3>
+          <p>Your reels cross 1,000 views and your store stays silent. Reach without a funnel is just entertainment.</p>
+          <p class="fix"><span>Fix →</span> Every reel ends in a comment keyword that triggers a DM with your link.</p>
+        </article>
+        <article class="problem">
+          <div class="no">PROBLEM 03</div>
+          <div class="picon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#141310" stroke-width="2" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></div>
+          <h3>The dead bio link</h3>
+          <p>"Check the link in bio!" gets 0–1 comments. No comments, no algorithm push, no buyers. I measured this myself.</p>
+          <p class="fix"><span>Fix →</span> One keyword, one automation, one checkout. Comments are the currency.</p>
+        </article>
+        <article class="problem">
+          <div class="no">PROBLEM 04</div>
+          <div class="picon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#141310" stroke-width="2" stroke-linecap="round"><path d="M6 3h12M6 8h12M9 13c6 0 6-5 0-5H6l7 13"/></svg></div>
+          <h3>Pricing by guesswork</h3>
+          <p>Too high and nobody clicks. Too low and you feel cheap. Most of my 178 tracker sales landed at one price point.</p>
+          <p class="fix"><span>Fix →</span> ₹199 for India, ₹499 for the premium edition. Tested, not theorised.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6-STEP JOURNEY -->
+  <section class="journey" id="journey">
+    <div class="wrap">
+      <span class="kicker">The journey</span>
+      <h2>Zero to first sale, <span style="color:var(--yellow)">in six steps</span></h2>
+      <p class="lead">This is the exact loop running on my pages right now — eight reels a day, winners on repeat.</p>
+
+      <div class="steps">
+        <div class="step"><span class="n">1</span><h3>Pick a painful problem</h3><p>Not a passion project. A problem people already search for at 11pm — habits, discipline, money, height.</p><span class="tag">Product picker</span></div>
+        <div class="step"><span class="n">2</span><h3>Build the smallest useful version</h3><p>A tracker or guide someone can use today. My first version was simple; buyers paid anyway.</p><span class="tag">Build blueprint</span></div>
+        <div class="step"><span class="n">3</span><h3>Price it for India</h3><p>₹199 entry, ₹499 premium anchor. Low enough to say yes, high enough to feel real.</p><span class="tag">Pricing playbook</span></div>
+        <div class="step"><span class="n">4</span><h3>Post specific hooks daily</h3><p>Specific-activity hooks crossed 1,000 views. Generic motivation sat at 200. Specific wins.</p><span class="tag">Hook bank</span></div>
+        <div class="step"><span class="n">5</span><h3>Comment → DM → checkout</h3><p>Viewers comment a keyword, automation DMs the store link, SuperProfile takes the payment.</p><span class="tag">Funnel setup</span></div>
+        <div class="step"><span class="n">6</span><h3>Repeat the winners</h3><p>Track every creative. Anything over 1,000 views gets reposted and remixed. Kill the rest.</p><span class="tag">Winner tracker</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCT GRID -->
+  <section id="products">
+    <div class="wrap">
+      <span class="kicker">The library shelf</span>
+      <h2>Products that are <span class="hl">already selling</span></h2>
+      <p class="lead">Not mockups. These are live in my store right now — tap a category to filter the shelf.</p>
+
+      <div class="pills" role="group" aria-label="Filter products by category">
+        <button class="pill" type="button" data-filter="all" aria-pressed="true">All products</button>
+        <button class="pill" type="button" data-filter="habits" aria-pressed="false">Habits</button>
+        <button class="pill" type="button" data-filter="levelup" aria-pressed="false">Level Up</button>
+        <button class="pill" type="button" data-filter="height" aria-pressed="false">Height</button>
+        <button class="pill" type="button" data-filter="global" aria-pressed="false">International</button>
+      </div>
+
+      <div class="grid" id="productGrid">
+        <article class="card" data-cat="habits">
+          <div class="cover cover-yellow">
+            <span class="badge-flag">Bestseller</span>
+            <span class="cat">Habits · India</span>
+            <span class="ct">Habit<br>Tracker<br>2027</span>
+            <span class="dots"><i></i><i></i><i></i><i></i></span>
+          </div>
+          <div class="card-body">
+            <h3>Habit Tracker — India</h3>
+            <p>The flagship. The tracker behind most of my 211 orders, priced where Indian buyers actually say yes.</p>
+            <div class="card-foot">
+              <span class="price">₹199<small><s>₹505</s> · one-time</small></span>
+              <a class="card-link" href="https://superprofile.bio/habitforge" target="_blank" rel="noopener">Get it →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="levelup habits">
+          <div class="cover cover-violet">
+            <span class="cat">Level Up · Premium</span>
+            <span class="ct">Solo<br>Leveling<br>System</span>
+            <span class="dots"><i></i><i></i><i></i><i></i></span>
+          </div>
+          <div class="card-body">
+            <h3>Solo Leveling Habit Tracker</h3>
+            <p>Turn your life into a game: quests, streaks and levels for people who get bored of plain checklists.</p>
+            <div class="card-foot">
+              <span class="price">₹499<small>premium edition</small></span>
+              <a class="card-link" href="https://superprofile.bio/habitforge" target="_blank" rel="noopener">Get it →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="height">
+          <div class="cover cover-teal">
+            <span class="cat">Height · Guide</span>
+            <span class="ct">Stand<br>Taller<br>Guide</span>
+            <span class="dots"><i></i><i></i><i></i><i></i></span>
+          </div>
+          <div class="card-body">
+            <h3>Stand Taller Guide</h3>
+            <p>The daily height system sold through @levelofus — posture, habits and routine in one simple guide.</p>
+            <div class="card-foot">
+              <span class="price">₹199<small>one-time</small></span>
+              <a class="card-link" href="https://superprofile.bio/habitforge" target="_blank" rel="noopener">Get it →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="global habits">
+          <div class="cover cover-ink">
+            <span class="cat">International · Whop</span>
+            <span class="ct">Habit Tracker<br><em>Global<br>Edition</em></span>
+            <span class="dots"><i></i><i></i><i></i><i></i></span>
+          </div>
+          <div class="card-body">
+            <h3>Habit Tracker — International</h3>
+            <p>Same proven tracker, sold worldwide through Whop for buyers outside India.</p>
+            <div class="card-foot">
+              <span class="price">Whop<small>international checkout</small></span>
+              <a class="card-link" href="https://superprofile.bio/habitforge" target="_blank" rel="noopener">Get it →</a>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="micro" id="filterNote">Showing all 4 products from the MonoBuilds shelf.</p>
+    </div>
+  </section>
+
+  <!-- OFFER STACK -->
+  <section class="stack" id="inside">
+    <div class="wrap">
+      <span class="kicker">Inside the library</span>
+      <h2>Everything in <span class="hl">one stack</span></h2>
+      <p class="lead">The products above, plus the system that sells them — broken into pieces you can copy step by step.</p>
+
+      <div class="stack-box">
+        <div class="stack-head">
+          <h3>The MonoBuilds Library</h3>
+          <span class="mono">6 pieces · start today</span>
+        </div>
+        <div class="stack-row"><span class="stack-check">✓</span><div><h4>The Product Picker</h4><p>How to spot a boring, everyday problem Indian buyers already pay to solve — before you build anything.</p></div><span class="kind">Guide</span></div>
+        <div class="stack-row"><span class="stack-check">✓</span><div><h4>Tracker Builder Blueprint</h4><p>The structure behind my habit tracker: what to include, what to cut, and how to ship version one fast.</p></div><span class="kind">Blueprint</span></div>
+        <div class="stack-row"><span class="stack-check">✓</span><div><h4>Winning Reel Hook Bank</h4><p>The specific-activity hook style that crossed 1,000+ views while generic motivation flatlined at 200.</p></div><span class="kind">Templates</span></div>
+        <div class="stack-row"><span class="stack-check">✓</span><div><h4>Comment-to-DM Funnel Setup</h4><p>Keyword captions plus SuperProfile automation, so every comment becomes a DM with your checkout link.</p></div><span class="kind">Checklist</span></div>
+        <div class="stack-row"><span class="stack-check">✓</span><div><h4>Pricing for India Playbook</h4><p>Why ₹199 outsold ₹299, how the ₹499 Solo Leveling anchor works, and when to test a price change.</p></div><span class="kind">Playbook</span></div>
+        <div class="stack-row"><span class="stack-check">✓</span><div><h4>Winner Iteration Tracker</h4><p>The daily scoreboard I use to find creatives over 1,000 views and repost them until they stop working.</p></div><span class="kind">Tracker</span></div>
+        <div class="stack-foot">
+          <div class="total">Start with the flagship tracker<b>₹199 <s>₹505</s></b>Solo Leveling edition ₹499 · one-time payment</div>
+          <a class="btn" href="https://superprofile.bio/habitforge" target="_blank" rel="noopener">Open the library <span class="arr">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROOF / TESTIMONIALS -->
+  <section id="proof">
+    <div class="wrap">
+      <span class="kicker">Proof, not promises</span>
+      <h2>Real numbers. <span class="hl">No rented lifestyle.</span></h2>
+      <p class="lead">I'm 19 and still in college. This isn't a crore screenshot — it's what a simple product plus a working funnel actually did.</p>
+
+      <div class="proof-band">
+        <div class="proof-big">
+          <div class="huge">₹38,252</div>
+          <p>earned on SuperProfile from digital products — counted in my official 2026 Wrap up to 24 Dec 2026.</p>
+        </div>
+        <div class="proof-list">
+          <div class="proof-item"><span class="pn">211</span><p><b>orders</b> placed through the store — each one a stranger who saw a reel and paid.</p></div>
+          <div class="proof-item"><span class="pn">208</span><p><b>buyers</b> in total. Small audience, real checkout, no ad budget behind it.</p></div>
+          <div class="proof-item"><span class="pn">₹199</span><p>the price point where most tracker sales landed — the lesson inside the pricing playbook.</p></div>
+        </div>
+      </div>
+
+      <div class="slots" aria-label="Reserved testimonial slots">
+        <div class="slot">
+          <div class="stars" aria-hidden="true">☆☆☆☆☆</div>
+          <blockquote>"Your first-sale story goes here — once you've shipped your product and made it real."</blockquote>
+          <div class="who"><span class="avatar">?</span><span>Reserved for a verified buyer review</span></div>
+        </div>
+        <div class="slot">
+          <div class="stars" aria-hidden="true">☆☆☆☆☆</div>
+          <blockquote>"This slot is empty on purpose. I'd rather show you my order count than invent a quote."</blockquote>
+          <div class="who"><span class="avatar">?</span><span>Reserved for a verified buyer review</span></div>
+        </div>
+        <div class="slot">
+          <div class="stars" aria-hidden="true">☆☆☆☆☆</div>
+          <blockquote>"Bought the tracker, built my own, made sale #1. That's the review I'm waiting to earn."</blockquote>
+          <div class="who"><span class="avatar">?</span><span>Reserved for a verified buyer review</span></div>
+        </div>
+      </div>
+      <p class="slots-note">Testimonial slots are placeholders for now — no fake names, no borrowed screenshots. The numbers above are the proof until real reviews fill these in.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq">
+    <div class="wrap">
+      <span class="kicker">Before you buy</span>
+      <h2>Questions, <span class="hl">answered straight</span></h2>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">I'm a complete beginner. Is this for me?<span class="plus">+</span></button>
+          <div class="faq-a"><p>Yes — that's exactly who it's built for. I started with zero audience and one simple tracker. The library walks the same six steps: pick a problem, build small, price it right, post, funnel, repeat the winners.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">Do I need a big Instagram following?<span class="plus">+</span></button>
+          <div class="faq-a"><p>No. My sales come from theme pages, not a personal following. One page started from a handful of followers. What matters is specific hooks and a comment-to-DM funnel, not follower count.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">What exactly do I get, and how?<span class="plus">+</span></button>
+          <div class="faq-a"><p>You buy through my <a href="https://superprofile.bio/habitforge" target="_blank" rel="noopener">SuperProfile store</a> — the Habit Tracker at ₹199, the Solo Leveling edition at ₹499, and the rest of the shelf. Access is delivered digitally after checkout, so you can start the same day.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">Is it a one-time payment or a subscription?<span class="plus">+</span></button>
+          <div class="faq-a"><p>The India products on SuperProfile are one-time payments — ₹199 for the tracker, ₹499 for Solo Leveling. Always check the final price shown on the checkout page before you pay.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">I'm outside India. Can I still buy?<span class="plus">+</span></button>
+          <div class="faq-a"><p>Yes — there's an International edition of the Habit Tracker sold through Whop, linked from the same <a href="https://superprofile.bio/habitforge" target="_blank" rel="noopener">store page</a>. Pick the International block at checkout.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">Will this guarantee I make money?<span class="plus">+</span></button>
+          <div class="faq-a"><p>No — and anyone who guarantees that is lying to you. My 211 orders came from posting daily and repeating what worked. The library gives you the system and the proof it can work; the posting is still on you.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final">
+    <div class="wrap">
+      <h2>Your first product won't build itself. <span class="hl">Start at ₹199.</span></h2>
+      <p>New Year habit season is when everyone wants a fresh start. Be the person selling the tracker — not just buying one.</p>
+      <a class="btn" href="https://superprofile.bio/habitforge" target="_blank" rel="noopener">Get the MonoBuilds Library <span class="arr">→</span></a>
+      <p class="micro"><b>211 orders</b> · <b>₹38,252</b> earned on SuperProfile · one-time payment</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span><b style="color:var(--ink)">MonoBuilds</b> — built by Mohan, between college classes.</span>
+    <span>
+      <a href="#products">Products</a> &nbsp;·&nbsp;
+      <a href="#faq">FAQ</a> &nbsp;·&nbsp;
+      <a href="https://superprofile.bio/habitforge" target="_blank" rel="noopener">Store ↗</a>
+    </span>
+  </div>
+</footer>
+
+<!-- STICKY BUY BAR -->
+<div class="buybar" role="region" aria-label="Buy bar">
+  <div class="wrap buybar-in">
+    <div class="bp">
+      <div class="from">MonoBuilds · from</div>
+      <div class="amt">₹199<s>₹505</s></div>
+    </div>
+    <p class="bnote">Habit Tracker ₹199 · Solo Leveling ₹499<br>211 orders and counting</p>
+    <a class="btn" href="https://superprofile.bio/habitforge" target="_blank" rel="noopener">Get access now <span class="arr">→</span></a>
+  </div>
+</div>
+
+<script>
+(function(){
+  // Duplicate marquee content for a seamless loop
+  var track = document.getElementById('marqueeTrack');
+  if (track) track.innerHTML += track.innerHTML;
+
+  // Video placeholder message
+  var play = document.getElementById('playBtn');
+  var msg = document.getElementById('videoMsg');
+  if (play && msg) {
+    play.addEventListener('click', function(){
+      var open = msg.classList.toggle('show');
+      var frame = play.closest('.video-frame');
+      if (frame) frame.classList.toggle('expanded', open);
+    });
+  }
+
+  // Category pill filter
+  var pills = document.querySelectorAll('.pill[data-filter]');
+  var cards = document.querySelectorAll('#productGrid .card');
+  var note = document.getElementById('filterNote');
+  var names = {all:'all 4 products', habits:'habit products', levelup:'Level Up products', height:'height products', global:'international products'};
+  pills.forEach(function(pill){
+    pill.addEventListener('click', function(){
+      var f = pill.getAttribute('data-filter');
+      pills.forEach(function(p){ p.setAttribute('aria-pressed', p === pill ? 'true' : 'false'); });
+      var shown = 0;
+      cards.forEach(function(card){
+        var cats = (card.getAttribute('data-cat') || '').split(' ');
+        var show = f === 'all' || cats.indexOf(f) !== -1;
+        card.hidden = !show;
+        if (show) shown++;
+      });
+      if (note) note.textContent = 'Showing ' + shown + ' of 4 — ' + (names[f] || 'products') + ' from the MonoBuilds shelf.';
+    });
+  });
+
+  // FAQ accordion (one open at a time)
+  var items = document.querySelectorAll('.faq-item');
+  items.forEach(function(item){
+    var btn = item.querySelector('.faq-q');
+    btn.addEventListener('click', function(){
+      var wasOpen = item.classList.contains('open');
+      items.forEach(function(i){
+        i.classList.remove('open');
+        i.querySelector('.faq-q').setAttribute('aria-expanded','false');
+      });
+      if (!wasOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
